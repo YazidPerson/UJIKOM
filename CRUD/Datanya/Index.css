@@ -1,0 +1,90 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+h1 {
+    margin-bottom: 16px;
+    color: black;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    overflow-x: auto;
+    grid-auto-columns: 90%;
+    align-items: center;
+    margin-left: 20px;
+}
+
+.card {
+    border-radius: 10px;
+    padding: 25px;
+    border: 2px solid #3f3f46;
+    padding-right: 30px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.nama {
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color:#b3b3bb;
+}
+
+.info {
+    font-weight: 400;
+    font-size: 20px;
+    color: #7c7c80;
+    margin-bottom: 4px;
+}
+
+.id {
+    font-size: 17px;
+    color: #71717a;
+    margin-top: 10px;
+}
+
+.sidenav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 220px;
+    background: #111827;
+    border-right: 2px solid #1f2937;
+    transform: translateX(-170px);
+    transition: transform 0.3s ease;
+    padding-top: 20px;
+    z-index: 1000;
+}
+
+.sidenav:hover {
+    transform: translateX(0);
+}
+
+.nav1{
+    padding: 14px 20px;
+    color: #c7c7d1;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.nav1:hover {
+    background-color: #b3b3bb;
+    transition: 0.2s ease;
+    color: black;
+}
+
+
+.main {
+    margin-left: 100px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidenav:hover ~ .main {
+    margin-left: 220px;
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ngetest dashboard</title>
+    <link rel="stylesheet" href="Index.css">
+  </head>
+  <body>
+
+    <div class="sidenav">
+      <div class="nav1">Monitoring</div>
+      <div class="nav1">Muridnya</div>
+      <div class="nav1">Data Pelanggaran</div>
+      <div class="nav1">Setting</div>
+    </div>
+
+    <div class="main">
+      <center><h1>Admin monitoring Cihuuy</h1></center>
+      <div id="grid" class="grid">
+    </div>
+
+    <script>
+      const Jarak = document.getElementById("grid");
+
+      const MasukkinMurid = async () => {
+        const res = await fetch("/users");
+        const data = await res.json();
+        Masukkin(data);
+      };
+
+      const Masukkin = (students) => {
+        Jarak.innerHTML = students.map(s => `
+          <div class="card" data.id="${s.id}">
+            <div class="nama">${s.name}</div>
+            <div class="info">Class: ${s.Class}</div>
+            <div class="info">Major: ${s.Major}</div>
+            <div class="info">Pelanggaran: ${s.Pelanggaran}</div>
+            <div class="info">Waktu aktif: ${s.Waktu_aktif}s</div>
+            <div class="id">ID: ${s.id}</div>
+          </div>
+        `).join("");
+      };
+      MasukkinMurid();
+      setInterval(MasukkinMurid, 1000);
+    </script>
+  </body>
+</html>
+
+
+
